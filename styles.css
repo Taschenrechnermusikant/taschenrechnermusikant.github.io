@@ -910,19 +910,32 @@ button:focus-visible {
 .branch-list a:hover .branch-track,
 .branch-list a:focus-visible .branch-track { color: var(--signal); }
 
-.history-more { margin: 1.25rem 0 0; }
-
-.history-more a {
-  font-family: var(--mono);
-  font-size: 0.76rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-  text-decoration: none;
+.history-more {
+  margin: 2rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
 }
 
-.history-more a:hover,
-.history-more a:focus-visible { color: var(--signal); }
+.history-more-note {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.history-more-note b { color: var(--ink); font-weight: 600; }
+
+.listen-ghost {
+  background: transparent;
+  color: var(--signal);
+  box-shadow: inset 0 0 0 2px var(--signal);
+}
+
+.listen-ghost:hover,
+.listen-ghost:focus-visible { background: var(--signal); color: var(--bg); }
 
 @media (max-width: 560px) {
   .branch-list { grid-template-columns: minmax(0, 1fr); }
