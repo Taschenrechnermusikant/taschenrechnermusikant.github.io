@@ -1344,3 +1344,5 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) { .chart-wrap.tree path, .chart-wrap.tree g.n { transition: none; } }
 .data td.yr { white-space: nowrap; }
 .story-body .chart-wrap.tree a, .story-body .chart-wrap.tree a:hover, .story-body .chart-wrap.tree a:focus-visible { text-decoration: none; }
+.story-body [id] { scroll-margin-top: 2rem; }
+.facts > div:target, .story-body p:target { background: rgba(226, 201, 58, 0.12); box-shadow: -0.75rem 0 0 rgba(226, 201, 58, 0.12), 0.75rem 0 0 rgba(226, 201, 58, 0.12); }
