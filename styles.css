@@ -1357,5 +1357,23 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) { .chart-wrap.tree path, .chart-wrap.tree g.n { transition: none; } }
 .data td.yr { white-space: nowrap; }
 .story-body .chart-wrap.tree a, .story-body .chart-wrap.tree a:hover, .story-body .chart-wrap.tree a:focus-visible { text-decoration: none; }
-.story-body [id] { scroll-margin-top: 2rem; }
-.facts > div:target, .story-body p:target { background: rgba(226, 201, 58, 0.12); box-shadow: -0.75rem 0 0 rgba(226, 201, 58, 0.12), 0.75rem 0 0 rgba(226, 201, 58, 0.12); }
+
+/* Jump targets from the home page branch list: land with some context above,
+   then mark the whole explanation clearly */
+.story-body [id] { scroll-margin-top: 22vh; }
+.facts > div:target,
+.story-body p:target,
+.story-body .target-block:target {
+  background: rgba(226, 201, 58, 0.16);
+  box-shadow: inset 4px 0 0 var(--signal), -1rem 0 0 rgba(226, 201, 58, 0.16), 1rem 0 0 rgba(226, 201, 58, 0.16);
+  padding-left: 0.75rem;
+  animation: target-flash 1.6s ease-out;
+}
+.story-body .target-block:target { padding: 0.75rem 0.75rem 0.25rem; }
+@keyframes target-flash {
+  0%, 30% { background: rgba(226, 201, 58, 0.42); }
+  100% { background: rgba(226, 201, 58, 0.16); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .facts > div:target, .story-body p:target, .story-body .target-block:target { animation: none; }
+}
