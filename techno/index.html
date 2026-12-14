@@ -29,7 +29,7 @@
 
     <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../styles.css?v=35" />
+    <link rel="stylesheet" href="../styles.css?v=36" />
   </head>
   <body>
     <!-- EBU colour bars at 75%: white, yellow, cyan, green, magenta, red, blue -->
@@ -155,7 +155,7 @@
           <div class="split">
             <div>
               <p>Kraftwerk, Neu! and Can taught rock to repeat itself: no verse, no chorus, just a beat that refuses to stop. Neu!&rsquo;s version even has a name, <i>motorik</i>. Kraftwerk, from D&uuml;sseldorf, went all-electronic and kept the beat.</p>
-              <p>In Berlin, Tangerine Dream and Klaus Schulze filled whole album sides with sequencer loops: the Berlin School. In 1981 Ash Ra Tempel&rsquo;s Manuel G&ouml;ttsching recorded <i>E2-E4</i>, an hour of one slowly building loop, no hurry. Larry Levan played it in full at the Paradise Garage.</p>
+              <p id="berlin-school">In Berlin, Tangerine Dream and Klaus Schulze filled whole album sides with sequencer loops: the Berlin School. In 1981 Ash Ra Tempel&rsquo;s Manuel G&ouml;ttsching recorded <i>E2-E4</i>, an hour of one slowly building loop, no hurry. Larry Levan played it in full at the Paradise Garage.</p>
               <p><span class="hl">Detroit:</span> Juan Atkins was taking notes. His own listening ran from Kraftwerk to Pink Floyd and Tangerine Dream.</p>
               <p><span class="tz">Tanzaff</span> Tacoma Bridge, Extrasolar Lullaby</p>
             </div>
@@ -176,13 +176,13 @@
           <h3 id="italy-title" class="story-title">Italo disco and EBM: soft and hard</h3>
           <div class="split">
             <div>
-              <p class="tc">Italy &middot; soft</p>
+              <p class="tc" id="italo">Italy &middot; soft</p>
               <p>Moroder had shown the way. Italian producers swapped disco&rsquo;s strings for cheap synths and drum machines. Cheap gear, big feelings. In 1983 the German label ZYX gave it a name: Italo disco.</p>
               <p>The records reached Chicago and Detroit as imports. Klein &amp; M.B.O.&rsquo;s &ldquo;Dirty Talk&rdquo; (1982) became a Chicago favourite, and Derrick May called Italo his edge as a DJ.</p>
               <p><span class="tz">Tanzaff</span> Burning Desire</p>
             </div>
             <div>
-              <p class="tc">Germany, Belgium &middot; hard</p>
+              <p class="tc" id="ebm">Germany, Belgium &middot; hard</p>
               <p>In D&uuml;sseldorf, Kraftwerk&rsquo;s city, DAF cut it down to one sequencer line, bass and melody at once, and a shouted vocal: &ldquo;Der Mussolini&rdquo;, 1981. Nobody smiling.</p>
               <p>In Brussels, Front 242 put the name &ldquo;electronic body music&rdquo; on a record in 1984. Played slower in Belgium, it became New Beat.</p>
               <p><span class="tz">Tanzaff</span> Brainf**k, Schattenreich, Soviet Christmas</p>
@@ -449,12 +449,12 @@
           <h3 id="sideroads-title" class="story-title">What fed in from outside</h3>
           <p>Not techno, not its direct ancestors. They feed into it, and into Tanzaff, all the same.</p>
           <dl class="facts">
-            <div><dt>1970s</dt><dd><b>Dub</b> <span class="muted">&middot; Kingston.</span> Reggae remixed on the mixing desk: echo, reverb, everything dropped out but bass and drums. <span class="tz">Tanzaff</span> Extrasolar Lullaby</dd></div>
-            <div><dt>From 1979</dt><dd><b>Hip hop</b> <span class="muted">&middot; New York.</span> Rap over disco breaks: The Sugarhill Gang&rsquo;s &ldquo;Rapper&rsquo;s Delight&rdquo;. It will come back as electro, hip house and trip hop. <span class="tz">Tanzaff</span> G Thang (Remix), Ditemi perch&egrave;</dd></div>
-            <div><dt>Early 1980s</dt><dd><b>Synth-pop</b> <span class="muted">&middot; UK, Zurich.</span> Pop songs on cheap synths and drum machines. Yello, in Zurich. <span class="tz">Tanzaff</span> Light Weight Baby, Tacoma Bridge, Les Romands</dd></div>
-            <div><dt>1981</dt><dd><b>Sampling, collage</b> <span class="muted">&middot; New York.</span> Found voices as the lead instrument: Eno and Byrne&rsquo;s <i>My Life in the Bush of Ghosts</i>. <span class="tz">Tanzaff</span> Slow Hope, Brainf**k, Communism, OK Boomer, Les Romands</dd></div>
-            <div><dt>1982</dt><dd><b>Electro</b> <span class="muted">&middot; New York.</span> Hip hop on a TR-808, with a Kraftwerk melody: Afrika Bambaataa&rsquo;s &ldquo;Planet Rock&rdquo;. Detroit&rsquo;s cousin. <span class="tz">Tanzaff</span> Soviet Christmas, Peter B., Ditemi perch&egrave;</dd></div>
-            <div><dt>Early 1990s</dt><dd><b>Trip hop</b> <span class="muted">&middot; Bristol. From hip hop and dub.</span> Slow breakbeats, deep bass, melancholy. Smith &amp; Mighty, Massive Attack, Tricky. <span class="tz">Tanzaff</span> Ditemi perch&egrave;</dd></div>
+            <div id="dub"><dt>1970s</dt><dd><b>Dub</b> <span class="muted">&middot; Kingston.</span> Reggae remixed on the mixing desk: echo, reverb, everything dropped out but bass and drums. <span class="tz">Tanzaff</span> Extrasolar Lullaby</dd></div>
+            <div id="hip-hop"><dt>From 1979</dt><dd><b>Hip hop</b> <span class="muted">&middot; New York.</span> Rap over disco breaks: The Sugarhill Gang&rsquo;s &ldquo;Rapper&rsquo;s Delight&rdquo;. It will come back as electro, hip house and trip hop. <span class="tz">Tanzaff</span> G Thang (Remix), Ditemi perch&egrave;</dd></div>
+            <div id="synth-pop"><dt>Early 1980s</dt><dd><b>Synth-pop</b> <span class="muted">&middot; UK, Zurich.</span> Pop songs on cheap synths and drum machines. Yello, in Zurich. <span class="tz">Tanzaff</span> Light Weight Baby, Tacoma Bridge, Les Romands</dd></div>
+            <div id="sampling"><dt>1981</dt><dd><b>Sampling, collage</b> <span class="muted">&middot; New York.</span> Found voices as the lead instrument: Eno and Byrne&rsquo;s <i>My Life in the Bush of Ghosts</i>. <span class="tz">Tanzaff</span> Slow Hope, Brainf**k, Communism, OK Boomer, Les Romands</dd></div>
+            <div id="electro"><dt>1982</dt><dd><b>Electro</b> <span class="muted">&middot; New York.</span> Hip hop on a TR-808, with a Kraftwerk melody: Afrika Bambaataa&rsquo;s &ldquo;Planet Rock&rdquo;. Detroit&rsquo;s cousin. <span class="tz">Tanzaff</span> Soviet Christmas, Peter B., Ditemi perch&egrave;</dd></div>
+            <div id="trip-hop"><dt>Early 1990s</dt><dd><b>Trip hop</b> <span class="muted">&middot; Bristol. From hip hop and dub.</span> Slow breakbeats, deep bass, melancholy. Smith &amp; Mighty, Massive Attack, Tricky. <span class="tz">Tanzaff</span> Ditemi perch&egrave;</dd></div>
           </dl>
         </div>
       </section>
@@ -465,11 +465,11 @@
           <h3 id="branches-title" class="story-title">What grew out of it</h3>
           <p>Once house and techno existed, they split. These grew straight out of the main story, some with a side road mixed in.</p>
           <dl class="facts">
-            <div><dt>1988</dt><dd><b>Hip house</b> <span class="muted">&middot; Chicago. From Chicago house and hip hop.</span> Rap over house beats. <span class="tz">Tanzaff</span> G Thang (Remix)</dd></div>
-            <div><dt>Early 1990s</dt><dd><b>Minimal</b> <span class="muted">&middot; Detroit, Windsor. From Detroit techno.</span> Robert Hood and Richie Hawtin strip techno to the bone. <span class="tz">Tanzaff</span> Tacoma Bridge, Liebi</dd></div>
-            <div><dt>Early 1990s</dt><dd><b>Tech house</b> <span class="muted">&middot; London. From Chicago house and Detroit techno.</span> Techno&rsquo;s toughness with house&rsquo;s swing, from the Wiggle parties. <span class="tz">Tanzaff</span> Technauto, Liebi</dd></div>
-            <div><dt>1993</dt><dd><b>Dub techno</b> <span class="muted">&middot; Berlin. From Detroit techno and Jamaican dub.</span> Basic Channel dissolve the chords in delay and echo. <span class="tz">Tanzaff</span> Slow Hope, Technauto</dd></div>
-            <div><dt>Late 1990s</dt><dd><b>Microhouse</b> <span class="muted">&middot; Cologne, Frankfurt. From minimal.</span> House built from tiny digital clicks, with warm melodies on top. Kompakt, Perlon, Playhouse. <span class="tz">Tanzaff</span> Globus</dd></div>
+            <div id="hip-house"><dt>1988</dt><dd><b>Hip house</b> <span class="muted">&middot; Chicago. From Chicago house and hip hop.</span> Rap over house beats. <span class="tz">Tanzaff</span> G Thang (Remix)</dd></div>
+            <div id="minimal"><dt>Early 1990s</dt><dd><b>Minimal</b> <span class="muted">&middot; Detroit, Windsor. From Detroit techno.</span> Robert Hood and Richie Hawtin strip techno to the bone. <span class="tz">Tanzaff</span> Tacoma Bridge, Liebi</dd></div>
+            <div id="tech-house"><dt>Early 1990s</dt><dd><b>Tech house</b> <span class="muted">&middot; London. From Chicago house and Detroit techno.</span> Techno&rsquo;s toughness with house&rsquo;s swing, from the Wiggle parties. <span class="tz">Tanzaff</span> Technauto, Liebi</dd></div>
+            <div id="dub-techno"><dt>1993</dt><dd><b>Dub techno</b> <span class="muted">&middot; Berlin. From Detroit techno and Jamaican dub.</span> Basic Channel dissolve the chords in delay and echo. <span class="tz">Tanzaff</span> Slow Hope, Technauto</dd></div>
+            <div id="microhouse"><dt>Late 1990s</dt><dd><b>Microhouse</b> <span class="muted">&middot; Cologne, Frankfurt. From minimal.</span> House built from tiny digital clicks, with warm melodies on top. Kompakt, Perlon, Playhouse. <span class="tz">Tanzaff</span> Globus</dd></div>
           </dl>
         </div>
       </section>
