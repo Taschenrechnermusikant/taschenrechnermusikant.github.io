@@ -867,28 +867,67 @@ button:focus-visible {
 .history-card:hover .history-title,
 .history-card:focus-visible .history-title { color: var(--signal); }
 
-.chapter-links {
+/* One example track per branch of the family tree, colour-coded like the tree */
+.branch-list {
   list-style: none;
   margin: 1.5rem 0 0;
-  padding: 1rem 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.75rem;
+  padding: 0.75rem 0 0;
   border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2.5rem;
 }
 
-.chapter-links a {
-  display: inline-flex;
-  gap: 0.6rem;
+.branch-list a {
+  display: grid;
+  grid-template-columns: 0.55rem 10.5rem minmax(0, 1fr);
   align-items: baseline;
-  padding: 0.35rem 0;
+  gap: 0.8rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--rule);
   color: var(--ink);
   text-decoration: none;
-  font-size: 0.92rem;
 }
 
-.chapter-links a:hover,
-.chapter-links a:focus-visible { color: var(--signal); }
+.branch-list i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--c);
+  align-self: center;
+}
+
+.branch-genre {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.branch-track { font-weight: 600; font-size: 0.95rem; }
+
+.branch-list a:hover .branch-track,
+.branch-list a:focus-visible .branch-track { color: var(--signal); }
+
+.history-more { margin: 1.25rem 0 0; }
+
+.history-more a {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.history-more a:hover,
+.history-more a:focus-visible { color: var(--signal); }
+
+@media (max-width: 560px) {
+  .branch-list { grid-template-columns: minmax(0, 1fr); }
+  .branch-list a { grid-template-columns: 0.55rem 9.5rem minmax(0, 1fr); gap: 0.65rem; }
+}
 
 /* --- Article masthead --- */
 
