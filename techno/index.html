@@ -29,7 +29,7 @@
 
     <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../styles.css?v=38" />
+    <link rel="stylesheet" href="../styles.css?v=39" />
   </head>
   <body>
     <!-- EBU colour bars at 75%: white, yellow, cyan, green, magenta, red, blue -->
@@ -235,7 +235,7 @@
         <div class="story-body">
           <h3 id="boxes-title" class="story-title">Four boxes built for something else</h3>
           <div class="table-wrap">
-            <table class="data">
+            <table class="data data-machines">
               <thead><tr><th scope="col">Model</th><th scope="col">Maker, year</th><th scope="col">Built for</th><th scope="col">Ended up as</th></tr></thead>
               <tbody>
                 <tr><td class="key">TR-808</td><td>Roland, 1980</td><td>Replacing the session drummer</td><td>The heartbeat of electro and hip-hop</td></tr>
@@ -490,7 +490,7 @@
         <div class="story-label"><p class="label label-signal">The family tree</p><p class="tc">1970s&ndash;today</p></div>
         <div class="story-body">
           <h3 id="tree-heading" class="story-title">Where Tanzaff comes from</h3>
-          <p>Eighteen Tanzaff tracks, traced back to where they come from. Read it left to right, from the 1970s to today. Most tracks have more than one parent, some have half a dozen grandparents. Point at a name to follow its line.</p>
+          <p>Eighteen Tanzaff tracks, traced back to where they come from. <span class="only-wide">Read it left to right, from the 1970s to today.</span> Most tracks have more than one parent, some have half a dozen grandparents. <span class="only-wide">Point at a name to follow its line.</span><span class="only-narrow">Tap a track to see where it comes from.</span></p>
           <div class="chart-wrap tree">
 <svg viewBox="0 0 1235 1106" role="img" aria-labelledby="tree-title tree-desc">
 <title id="tree-title">Where Tanzaff comes from</title>
@@ -613,7 +613,7 @@
 </svg>
           </div>
           <p class="tc scroll-hint">Scrolls sideways</p>
-          <p class="muted">Grey lines show how the genres feed each other. The dashed line marked &ldquo;sample&rdquo; is a source, not an influence: G Thang is built on a Dr. Dre acapella. The links are reference points, not proven influences. Tanzaff tracks open on YouTube, genre names on Wikipedia. The yellow numbers play each genre&rsquo;s record from the listening path in chapter 06.</p>
+          <p class="muted"><span class="only-chart">Grey lines show how the genres feed each other. The dashed line marked &ldquo;sample&rdquo;</span><span class="only-list">The link marked &ldquo;sample&rdquo;</span> is a source, not an influence: G Thang is built on a Dr. Dre acapella. The links are reference points, not proven influences. Tanzaff tracks open on YouTube, genre names on Wikipedia. The yellow numbers play each genre&rsquo;s record from the listening path in chapter 06.</p>
         </div>
       </section>
 
@@ -634,7 +634,7 @@
           <h3 id="path-title" class="story-title">A listening path</h3>
           <p>One record for every genre in the family tree, oldest first. The numbers match the tree.</p>
           <div class="table-wrap">
-            <table class="data">
+            <table class="data data-path">
               <thead><tr><th scope="col">#</th><th scope="col">Year</th><th scope="col">Genre</th><th scope="col">Artist</th><th scope="col">Track</th><th scope="col">Listen for</th></tr></thead>
               <tbody>
                 <tr><td class="yr">1</td><td class="yr">1973</td><td class="key">Disco</td><td>Harold Melvin &amp; the Blue Notes</td><td><a href="https://www.youtube.com/results?search_query=Harold+Melvin+Blue+Notes+The+Love+I+Lost" rel="noopener" target="_blank">The Love I Lost</a></td><td>Earl Young&rsquo;s four on the floor</td></tr>
@@ -730,7 +730,7 @@
       </footer>
     </main>
 
-    <script src="tree.js?v=1" defer></script>
+    <script src="tree.js?v=2" defer></script>
     <script src="../monkeys.js?v=3" defer></script>
     <script data-goatcounter="https://tanzaff.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
