@@ -23,7 +23,7 @@ Then visit http://localhost:8000
 | `techno/media/` | The article's one clip with sound (`loop.mp4`), its poster frame, the four credited photos, the family tree picture for the home page, and the link-preview image `og.jpg` |
 | `styles.css` | All the styling. Colors are variables at the top |
 | `player.js` | Opens a track in a player on the page instead of sending the visitor to YouTube |
-| `monkeys.js` | Makes the monkeys above the footer dance while the visitor scrolls |
+| `monkeys.js` | Makes the monkeys above the footer dance (113 BPM, wilder while scrolling, a trick when tapped). Tempo, moves and their order are at the top of the file |
 | `monkeys/` | The five monkey silhouettes, cut out of the T-shirt artwork |
 | `monkeys/parts/` | Each monkey cut into body, arms, legs and tail, so the limbs can move on their own |
 | `favicon.svg` | Tab icon and browser mark, site palette |
@@ -110,7 +110,7 @@ them there and the whole site re-tones.
 Browsers cache those two files. The pages link them with a version number (currently):
 
 ```html
-<link rel="stylesheet" href="styles.css?v=40" />
+<link rel="stylesheet" href="styles.css?v=41" />
 <script src="player.js?v=11" defer></script>
 ```
 

@@ -783,6 +783,68 @@ button:focus-visible {
 .monkey.is-rigged i,
 .monkey.is-rigged b { display: block; position: absolute; inset: 0; will-change: transform; }
 
+/* The moving stage, built by monkeys.js. Without it (no JavaScript, or "reduce
+   motion"), the still sun and floor.svg above are the whole picture. */
+/* Let the sun's halo rise above the stage instead of cutting it off */
+.monkeys.is-live { overflow: visible; overflow-x: clip; }
+.monkeys.is-live .monkey { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.monkeys.is-live::after {
+  background: linear-gradient(rgba(18, 20, 24, 0.3), rgba(18, 20, 24, 0.3)),
+    url(monkeys/floor-rays.svg) center top / 100% 100% no-repeat, var(--bg);
+}
+.stage-glow {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: clamp(4rem, 16vw, 10rem);
+  width: clamp(9rem, 32vw, 18rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 232, 120, 0.8) 0%, rgba(255, 150, 60, 0.6) 48%, rgba(230, 70, 170, 0.3) 85%);
+  box-shadow: 0 0 1.5rem rgba(255, 190, 80, 0.55), 0 0 4rem rgba(240, 110, 90, 0.5), 0 0 9rem rgba(210, 70, 180, 0.5);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 18%);
+  will-change: opacity;
+}
+.stage-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(4rem, 16vw, 10rem);
+  overflow: hidden;
+  pointer-events: none;
+}
+.stage-shine {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: clamp(16rem, 70vw, 44rem);
+  height: 100%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse 50% 85% at 50% 0, rgba(240, 110, 120, 0.4), rgba(194, 79, 181, 0.16) 55%, transparent);
+  opacity: 0;
+  will-change: opacity;
+}
+.stage-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c86a92 20%, #c86a92 80%, transparent);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.stage-shadow {
+  position: absolute;
+  top: -0.35rem;
+  height: 1.5rem;
+  background: radial-gradient(closest-side, rgba(5, 6, 8, 0.95), rgba(5, 6, 8, 0.6) 55%, transparent);
+  will-change: transform, opacity;
+}
+
 /* ================================================================
    HISTORY: the techno history (techno/index.html) and its teaser on
    the home page. Same grid, rows and type as the rest of the site.
