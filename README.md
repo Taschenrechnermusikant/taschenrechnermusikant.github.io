@@ -47,12 +47,16 @@ Then visit http://localhost:8000
 
 ## Adding or changing a track
 
-Copy an existing `<a class="track-link">` block in the **All tracks** list and change four things:
+Copy an existing `<li id="…">` block (with the `<a class="track-link">` inside it) in the **All tracks**
+list and change five things:
 
 1. `href` and `data-video`: the YouTube video ID (the part after `watch?v=`).
 2. `data-title` and the `<span class="track-title">`: the track name.
 3. The thumbnail `src`: `https://i.ytimg.com/vi/<VIDEO_ID>/hqdefault.jpg`
-4. The year and duration in `<span class="track-meta">`.
+4. The duration in `<span class="track-dur">`.
+5. The `id` on the `<li>`: a short name in lowercase with hyphens, used once on the page. It is the
+   track's direct link: `<li id="slow-hope">` gives `tanzaff.ch/#slow-hope`. Do not change it later,
+   or links people have shared stop opening the track.
 
 Rows are ordered newest first. Nothing is generated, so the list is exactly what is in the file.
 
@@ -106,8 +110,8 @@ them there and the whole site re-tones.
 Browsers cache those two files. The pages link them with a version number (currently):
 
 ```html
-<link rel="stylesheet" href="styles.css?v=39" />
-<script src="player.js?v=10" defer></script>
+<link rel="stylesheet" href="styles.css?v=40" />
+<script src="player.js?v=11" defer></script>
 ```
 
 Bump the number of the file you edited, otherwise a reload may still show the old version.
@@ -120,6 +124,10 @@ Every track is a real link to YouTube, so the site still works with JavaScript s
 When JavaScript is on, `player.js` catches the click and opens the video in a panel on the page.
 Nothing is loaded from YouTube until someone presses play, and the player uses
 `youtube-nocookie.com`. Escape or a click outside closes it and stops playback.
+
+When a track ends, the next one starts by itself; the last one stops. **Copy link** copies the
+track's direct link. Opening such a link shows the player with a still, and the video starts on click,
+because browsers block sound before the first click.
 
 Ctrl-click, middle-click and "open in new tab" are left alone and go to YouTube as normal.
 

@@ -8,7 +8,13 @@
  * that step through every track in page order. A track that appears twice on
  * the page (Latest and Featured repeat entries from the lists) counts once.
  *
- * Nothing is loaded from YouTube until someone actually presses play, and the
+ * When a track ends, the next one starts by itself; the last one just stops.
+ *
+ * Every row in the track lists has an id, e.g. <li id="slow-hope">, and that is
+ * its direct link: tanzaff.ch/#slow-hope opens the player on that track, waiting
+ * for a click on play. The address bar follows along while tracks play.
+ *
+ * No player is loaded from YouTube until someone actually presses play, and the
  * player uses youtube-nocookie.com.
  */
 (function () {
@@ -20,6 +26,8 @@
   var prevButton = null;
   var nextButton = null;
   var caption = null;
+  var copyButton = null;
+  var copyTimer = null;
   var lastTrigger = null;
 
   var playlist = [];
@@ -37,9 +45,21 @@
       playlist.push({
         id: id,
         title: links[i].getAttribute("data-title") || "Video",
+        slug: slugOf(id),
         trigger: links[i]
       });
     }
+  }
+
+  // The id of the track's row in the lists, used as its direct link.
+  function slugOf(id) {
+    var row = document.querySelector('li[id] > [data-video="' + id + '"]');
+    return row ? row.parentNode.id : "";
+  }
+
+  function setAddress(slug) {
+    var url = location.pathname + location.search + (slug ? "#" + slug : "");
+    try { history.replaceState(history.state, "", url); } catch (e) { /* not essential */ }
   }
 
   function indexOfId(id) {
@@ -64,6 +84,7 @@
       '<div class="lightbox-bar">' +
       '<p class="lightbox-caption"></p>' +
       '<div class="lightbox-nav">' +
+      '<button type="button" class="lightbox-copy">Copy link</button>' +
       '<button type="button" class="lightbox-step lightbox-prev" aria-label="Previous track">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>' +
       "</button>" +
@@ -81,7 +102,10 @@
     nextButton = overlay.querySelector(".lightbox-next");
     caption = overlay.querySelector(".lightbox-caption");
 
+    copyButton = overlay.querySelector(".lightbox-copy");
+
     closeButton.addEventListener("click", close);
+    copyButton.addEventListener("click", copyLink);
     prevButton.addEventListener("click", function () { step(-1); });
     nextButton.addEventListener("click", function () { step(1); });
     overlay.addEventListener("mousedown", function (event) {
@@ -89,52 +113,131 @@
     });
   }
 
-  function load(index) {
+  function copyLink() {
+    var url = location.origin + location.pathname + "#" + playlist[current].slug;
+    var say = function (text) {
+      copyButton.textContent = text;
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { copyButton.textContent = "Copy link"; }, 2000);
+    };
+    if (!navigator.clipboard) { window.prompt("Link to this track", url); return; }
+    navigator.clipboard.writeText(url).then(
+      function () { say("Copied"); },
+      function () { window.prompt("Link to this track", url); }
+    );
+  }
+
+  // Caption, address bar and focus target for the track at this index.
+  function describe(index) {
     current = index;
     var item = playlist[index];
-
     overlay.setAttribute("aria-label", "Now playing: " + item.title);
     caption.textContent = item.title + " · " + (index + 1) + " / " + playlist.length;
+    copyButton.hidden = !item.slug;
+    setAddress(item.slug);
+    lastTrigger = item.trigger;
+    return item;
+  }
+
+  function load(index) {
+    var item = describe(index);
 
     var iframe = document.createElement("iframe");
     iframe.src =
       "https://www.youtube-nocookie.com/embed/" +
       encodeURIComponent(item.id) +
-      "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
+      "?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=" +
+      encodeURIComponent(location.origin);
     iframe.title = item.title;
     iframe.allow =
       "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share";
     iframe.allowFullscreen = true;
     iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    // Ask the YouTube player to report its state, so we know when a track ends.
+    iframe.addEventListener("load", function () { send(iframe, { event: "listening" }); });
 
     frame.textContent = "";
     frame.appendChild(iframe);
-
-    lastTrigger = item.trigger;
   }
+
+  // Someone arrived on a direct link: show the still, play on click. Browsers
+  // block sound before the first click, so starting by itself would not work.
+  function cue(index) {
+    var item = describe(index);
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "lightbox-cue";
+    button.setAttribute("aria-label", "Play " + item.title);
+    button.innerHTML =
+      '<img src="https://i.ytimg.com/vi/' + encodeURIComponent(item.id) + '/hqdefault.jpg" alt="" />' +
+      '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>';
+    // Same crop values as the thumbnail in the list.
+    var thumb = item.trigger.querySelector("img");
+    if (thumb) button.querySelector("img").style.cssText = thumb.style.cssText;
+    button.addEventListener("click", function () {
+      load(current);
+      closeButton.focus();
+    });
+    frame.textContent = "";
+    frame.appendChild(button);
+    button.focus();
+  }
+
+  function send(iframe, message) {
+    if (!iframe.contentWindow) return;
+    message.id = 1;
+    message.channel = "widget";
+    iframe.contentWindow.postMessage(JSON.stringify(message), "https://www.youtube-nocookie.com");
+  }
+
+  // The player reports state 0 when a track has ended.
+  var ended = false;
+  window.addEventListener("message", function (event) {
+    if (event.origin !== "https://www.youtube-nocookie.com" || !overlay || overlay.hidden) return;
+    var iframe = frame.querySelector("iframe");
+    if (!iframe || event.source !== iframe.contentWindow) return;
+
+    var data;
+    try { data = JSON.parse(event.data); } catch (e) { return; }
+    var state = data.event === "onStateChange" ? data.info
+      : data.event === "infoDelivery" && data.info ? data.info.playerState : undefined;
+    if (typeof state !== "number") return;
+    if (state !== 0) { ended = false; return; }
+    if (ended) return;
+    ended = true;
+    if (current + 1 >= playlist.length) return;
+
+    // Same player, next video: keeps full screen, and phones allow the sound.
+    var item = describe(current + 1);
+    iframe.title = item.title;
+    send(iframe, { event: "command", func: "loadVideoById", args: [item.id] });
+  });
 
   // Move to the previous (-1) or next (1) track, wrapping at either end.
   function step(direction) {
     var next = (current + direction + playlist.length) % playlist.length;
+    ended = false;
     load(next);
   }
 
-  function open(id, title, trigger) {
+  function open(id, title, trigger, waiting) {
     if (!overlay) build();
     buildPlaylist();
 
     var index = indexOfId(id);
     if (index === -1) {
-      playlist.push({ id: id, title: title, trigger: trigger });
+      playlist.push({ id: id, title: title, slug: "", trigger: trigger });
       index = playlist.length - 1;
     }
-
-    load(index);
-    lastTrigger = trigger;
 
     overlay.hidden = false;
     document.documentElement.classList.add("is-locked");
     closeButton.focus();
+
+    ended = false;
+    if (waiting) cue(index);
+    else load(index);
+    lastTrigger = trigger;
     document.addEventListener("keydown", onKeyDown);
   }
 
@@ -145,6 +248,7 @@
     frame.textContent = "";
     document.documentElement.classList.remove("is-locked");
     document.removeEventListener("keydown", onKeyDown);
+    setAddress("");
 
     if (lastTrigger && typeof lastTrigger.focus === "function") {
       lastTrigger.focus();
@@ -173,7 +277,7 @@
     if (event.key !== "Tab") return;
 
     // Keep keyboard focus inside the dialog while it is open.
-    var stops = [closeButton, prevButton, nextButton, frame.querySelector("iframe")].filter(Boolean);
+    var stops = [closeButton, frame.querySelector("iframe, button"), copyButton.hidden ? null : copyButton, prevButton, nextButton].filter(Boolean);
     var first = stops[0];
     var last = stops[stops.length - 1];
 
@@ -202,5 +306,22 @@
       trigger.getAttribute("data-title") || "Video",
       trigger
     );
+  });
+
+  // Direct links: tanzaff.ch/#slow-hope
+  function openFromAddress() {
+    var row = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    var link = row && row.querySelector(":scope > .track-link[data-video]");
+    if (!link) return;
+    open(link.getAttribute("data-video"), link.getAttribute("data-title") || "Video", link, true);
+  }
+  window.addEventListener("hashchange", openFromAddress);
+  openFromAddress();
+  // Jumping to the row while the page loads takes the focus away: give it back.
+  window.addEventListener("load", function () {
+    setTimeout(function () {
+      var button = frame && frame.querySelector(".lightbox-cue");
+      if (button && !overlay.hidden) button.focus();
+    }, 0);
   });
 })();

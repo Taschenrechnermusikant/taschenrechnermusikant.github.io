@@ -1486,3 +1486,41 @@ button:focus-visible {
   .data-machines td:nth-child(3)::before { content: "Built for"; color: var(--muted); }
   .data-machines td:nth-child(4)::before { content: "Ended up"; color: var(--muted); }
 }
+
+/* Subscribe buttons: under the intro and after the track list */
+.subscribe { margin: 2rem 0 0; }
+.subscribe-list { margin-top: 2.5rem; }
+
+/* Player: copy-link button, and the still shown on direct links */
+.lightbox-copy {
+  height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.lightbox-copy:hover { background: var(--panel); }
+.lightbox-copy[hidden] { display: none; }
+.lightbox-cue {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #000;
+  cursor: pointer;
+}
+.lightbox-cue { overflow: hidden; }
+.lightbox-cue img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(var(--zoom, 1)) translate(var(--tx, 0), var(--ty, 0));
+}
+.lightbox-cue .play { width: 4.5rem; height: 4.5rem; opacity: 1; }
+.lightbox-cue .play svg { width: 1.8rem; height: 1.8rem; }
