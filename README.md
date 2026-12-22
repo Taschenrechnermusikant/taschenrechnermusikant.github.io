@@ -18,9 +18,9 @@ Then visit http://localhost:8000
 
 | File | What it does |
 | --- | --- |
-| `index.html` | The home page: hero, Featured, About, All tracks, Collaborations, Studio, Listen, Family tree teaser, footer |
+| `index.html` | The home page: hero, Latest release, Featured, About, All tracks, Collaborations, Family tree teaser, Studio, Listen, footer |
 | `techno/index.html` | The article *Techno, a family history in 4/4*, in six chapters |
-| `techno/media/` | The article's one clip with sound (`loop.mp4`), its poster frame, and its link-preview image `og.jpg` |
+| `techno/media/` | The article's one clip with sound (`loop.mp4`), its poster frame, the four credited photos, the family tree picture for the home page, and the link-preview image `og.jpg` |
 | `styles.css` | All the styling. Colors are variables at the top |
 | `player.js` | Opens a track in a player on the page instead of sending the visitor to YouTube |
 | `monkeys.js` | Makes the monkeys above the footer dance while the visitor scrolls |
@@ -34,14 +34,16 @@ Then visit http://localhost:8000
 
 ## Page structure
 
-- **Featured**: three large cards for the tracks worth leading with.
+- **Latest release**: the newest track, shown large.
+- **Featured**: two medium-sized cards for the tracks worth leading with.
 - **About**: who Tanzaff Productions is, in three short paragraphs.
 - **All tracks**: the full Tanzaff catalogue, newest first, one row per track.
-- **Collaborations**: tracks posted on someone else's channel (the Regata Collective ones).
-- **Family tree**: an add-on at the very end, after Listen, a short note on why it is there and a teaser for `techno/`, with links straight into its six chapters
-  (`#roots`, `#machines`, `#exchange`, `#since`, `#tree`, `#your-turn`).
-- **Studio**: the hardware and studios behind the tracks, grouped by synths, drums and sampling, and studios.
-- **Listen**, footer.
+- **Collaborations**: tracks made with the Regata Collective.
+- **Family tree**: a teaser for `techno/`, with one example track per branch. Each links to that
+  genre's explanation in the article.
+- **Studio**: the hardware and studios behind the tracks, grouped by synths, drums and sampling,
+  other instruments, effects, and studios.
+- **Listen**, the dancing monkeys, footer.
 
 ## Adding or changing a track
 
@@ -101,14 +103,16 @@ them there and the whole site re-tones.
 
 ## After editing styles.css or player.js
 
-Browsers cache those two files. `index.html` links them with a version number:
+Browsers cache those two files. The pages link them with a version number (currently):
 
 ```html
-<link rel="stylesheet" href="styles.css?v=11" />
-<script src="player.js?v=9" defer></script>
+<link rel="stylesheet" href="styles.css?v=38" />
+<script src="player.js?v=10" defer></script>
 ```
 
-Bump both numbers after editing either file, otherwise a reload may still show the old version.
+Bump the number of the file you edited, otherwise a reload may still show the old version.
+`styles.css` is linked from three pages: `index.html`, `techno/index.html` and `404.html`.
+Keep the number the same in all three.
 
 ## The player
 
