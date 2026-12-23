@@ -23,9 +23,9 @@ Then visit http://localhost:8000
 | `techno/media/` | The article's one clip with sound (`loop.mp4`), its poster frame, the four credited photos, the family tree picture for the home page, and the link-preview image `og.jpg` |
 | `styles.css` | All the styling. Colors are variables at the top |
 | `player.js` | Opens a track in a player on the page instead of sending the visitor to YouTube |
-| `monkeys.js` | Makes the monkeys above the footer dance (113 BPM, wilder while scrolling, a trick when tapped). Tempo, moves and their order are at the top of the file |
+| `monkeys.js` | Makes the monkeys above the footer dance (113 BPM, wilder while scrolling, a trick when tapped, a surprise when all five are tapped), in the player and hanging from the big lettering. Hats from 1 December to 6 January. Tempo, moves and their order are at the top of the file |
 | `monkeys/` | The five monkey silhouettes, cut out of the T-shirt artwork |
-| `monkeys/parts/` | Each monkey cut into body, arms, legs and tail, so the limbs can move on their own |
+| `monkeys/parts/` | Each monkey cut into body, arms, thighs, shins, feet and tail, so the limbs can move on their own (`data-leg` in the HTML: hip, knee, ankle, toe in picture pixels) |
 | `favicon.svg` | Tab icon and browser mark, site palette |
 | `apple-touch-icon.png` | 180x180 home-screen icon, rendered from the favicon |
 | `robots.txt` | Crawler rules, points to `sitemap.xml` |
@@ -57,6 +57,9 @@ list and change five things:
 5. The `id` on the `<li>`: a short name in lowercase with hyphens, used once on the page. It is the
    track's direct link: `<li id="slow-hope">` gives `tanzaff.ch/#slow-hope`. Do not change it later,
    or links people have shared stop opening the track.
+
+Optional: `data-bpm="124"` on the link sets the tempo at which the monkeys dance in the player while
+the track plays. Without it they dance at 113.
 
 Rows are ordered newest first. Nothing is generated, so the list is exactly what is in the file.
 
@@ -110,8 +113,8 @@ them there and the whole site re-tones.
 Browsers cache those two files. The pages link them with a version number (currently):
 
 ```html
-<link rel="stylesheet" href="styles.css?v=41" />
-<script src="player.js?v=11" defer></script>
+<link rel="stylesheet" href="styles.css?v=42" />
+<script src="player.js?v=12" defer></script>
 ```
 
 Bump the number of the file you edited, otherwise a reload may still show the old version.

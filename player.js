@@ -46,6 +46,7 @@
         id: id,
         title: links[i].getAttribute("data-title") || "Video",
         slug: slugOf(id),
+        bpm: bpmOf(id),
         trigger: links[i]
       });
     }
@@ -55,6 +56,19 @@
   function slugOf(id) {
     var row = document.querySelector('li[id] > [data-video="' + id + '"]');
     return row ? row.parentNode.id : "";
+  }
+
+  // The tempo the monkeys follow, from data-bpm on the track's row.
+  function bpmOf(id) {
+    var link = document.querySelector('[data-bpm][data-video="' + id + '"]');
+    return link ? +link.getAttribute("data-bpm") : 0;
+  }
+
+  // Tells monkeys.js whether to dance.
+  function tellMonkeys(playing) {
+    document.dispatchEvent(new CustomEvent("tanzaff:player", {
+      detail: { playing: playing, bpm: playlist[current] ? playlist[current].bpm : 0, host: overlay.querySelector(".lightbox-apes") }
+    }));
   }
 
   function setAddress(slug) {
@@ -83,6 +97,7 @@
       '<div class="lightbox-frame"></div>' +
       '<div class="lightbox-bar">' +
       '<p class="lightbox-caption"></p>' +
+      '<div class="lightbox-apes" aria-hidden="true"></div>' +
       '<div class="lightbox-nav">' +
       '<button type="button" class="lightbox-copy">Copy link</button>' +
       '<button type="button" class="lightbox-step lightbox-prev" aria-label="Previous track">' +
@@ -136,6 +151,7 @@
     copyButton.hidden = !item.slug;
     setAddress(item.slug);
     lastTrigger = item.trigger;
+    tellMonkeys(false);
     return item;
   }
 
@@ -202,6 +218,8 @@
     var state = data.event === "onStateChange" ? data.info
       : data.event === "infoDelivery" && data.info ? data.info.playerState : undefined;
     if (typeof state !== "number") return;
+    if (state === 1) tellMonkeys(true);
+    else if (state === 2 || state === 0) tellMonkeys(false);
     if (state !== 0) { ended = false; return; }
     if (ended) return;
     ended = true;
@@ -249,6 +267,7 @@
     document.documentElement.classList.remove("is-locked");
     document.removeEventListener("keydown", onKeyDown);
     setAddress("");
+    tellMonkeys(false);
 
     if (lastTrigger && typeof lastTrigger.focus === "function") {
       lastTrigger.focus();

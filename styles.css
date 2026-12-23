@@ -783,6 +783,60 @@ button:focus-visible {
 .monkey.is-rigged i,
 .monkey.is-rigged b { display: block; position: absolute; inset: 0; will-change: transform; }
 
+/* Santa hats, only added by monkeys.js in December and early January */
+.hat { position: absolute; height: auto; overflow: visible; }
+
+/* Night sky behind the sun */
+.stage-sky { position: absolute; z-index: -2; inset: 0 0 clamp(4rem, 16vw, 10rem); pointer-events: none; }
+.star { position: absolute; width: 1px; height: 1px; border-radius: 50%; background: #ebeae4; }
+.star-big { width: 2px; height: 2px; }
+.star-twinkle { animation: twinkle 7s ease-in-out infinite; }
+@keyframes twinkle { 50% { opacity: 0.12; } }
+.comet {
+  position: absolute;
+  width: 5rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(235, 234, 228, 0.85));
+  opacity: 0;
+}
+.comet.is-falling { animation: comet 1.3s ease-out; }
+@keyframes comet {
+  0% { opacity: 0; transform: rotate(18deg) translateX(0); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(18deg) translateX(14rem); }
+}
+
+/* The small troupe in the video player */
+.lightbox { --ape: clamp(4.75rem, 12vh, 6.5rem); }
+/* The video gives way so that the apes and buttons below it always fit */
+.lightbox-inner { width: min(1100px, 100%, (100vh - 8rem - var(--ape)) * 16 / 9); }
+.lightbox-apes { display: flex; align-items: flex-end; gap: 1.1rem; height: var(--ape); margin-top: 1.4rem; pointer-events: none; }
+.lightbox-apes .monkey, .lightbox-apes .monkey.is-lit {
+  height: var(--ape);
+  --glow: drop-shadow(0 0 1px rgba(255, 244, 200, 0.9)) drop-shadow(0 0 7px rgba(232, 145, 58, 0.55));
+}
+@media (max-width: 700px) {
+  .lightbox { --ape: 6rem; }
+  .lightbox-inner { width: 100%; }
+  .lightbox-bar { flex-wrap: wrap; }
+  .lightbox-caption { flex: 1; }
+  .lightbox-apes { order: 3; width: 100%; justify-content: center; gap: 0.7rem; margin-top: 2rem; }
+}
+@media (max-height: 480px) {
+  .lightbox { --ape: 2rem; }
+  .lightbox-apes { display: none; }
+}
+
+/* The one that hangs from the lettering on the home page */
+.masthead { position: relative; }
+/* His turns must not make a phone's page wider */
+.page:has(.hanger) { overflow-x: clip; }
+.hanger { position: absolute; transform-origin: 26% 4.5%; z-index: 2; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hanger[hidden] { display: none; }
+.hanger .monkey {
+  --glow: drop-shadow(0 0 1px #ffe26a) drop-shadow(0 0 1px #ffe26a) drop-shadow(0 0 3px rgba(232, 145, 58, 0.9));
+}
+
 /* The moving stage, built by monkeys.js. Without it (no JavaScript, or "reduce
    motion"), the still sun and floor.svg above are the whole picture. */
 /* Let the sun's halo rise above the stage instead of cutting it off */
