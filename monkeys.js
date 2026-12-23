@@ -282,6 +282,16 @@
     return { x: x, y: Math.max(y + lift, 0) };
   }
 
+  // Seconds since the last frame. Up to a quarter second counts in full, so the
+  // tempo holds on slow devices. After about two seconds under 30 frames a
+  // second, the glow is reduced to an outline.
+  var slow = 0;
+  function tick(ms) {
+    if (ms < 250) slow = Math.max(0, slow + (ms > 33.5 ? ms : -ms * 2));
+    if (slow > 2000) document.documentElement.classList.add("is-lean");
+    return Math.min(Math.max(ms / 1000, 0.001), 0.25);
+  }
+
   function kickAt(beats) { return Math.exp(-(beats - Math.floor(beats)) * 5); }
 
   /* ---- The stage: night sky, glowing sun, rolling floor, shadows ---- */
@@ -343,7 +353,7 @@
     if (!visible || locked()) { running = false; return; }
     requestAnimationFrame(frame);
 
-    var dt = Math.min(Math.max((now - lastTime) / 1000, 0.001), 0.05);
+    var dt = tick(now - lastTime);
     lastTime = now;
 
     // Scroll events arrive unevenly: even them out before using them.
@@ -370,7 +380,7 @@
       paint(ape, show >= 0 ? COLORS[i] : ape.trick ? ape.trick.colour
         : hot ? COLORS[(colourStep + i * 2) % COLORS.length] : "");
 
-      var split = energy * 6 * (0.5 + 0.5 * kick);
+      var split = document.documentElement.classList.contains("is-lean") ? 0 : energy * 6 * (0.5 + 0.5 * kick);
       ape.el.style.filter = split < 0.4 ? "" :
         "drop-shadow(" + split.toFixed(1) + "px 0 0 rgba(58,199,201,0.75)) " +
         "drop-shadow(" + (-split).toFixed(1) + "px 0 0 rgba(194,79,181,0.75)) var(--glow,)";
@@ -474,7 +484,7 @@
   var band = null, bandOn = false, bandBpm = BPM, bandLevel = 0, bandBeats = 0, bandRuns = false, bandTime = 0;
 
   function bandFrame(now) {
-    var dt = Math.min(Math.max((now - bandTime) / 1000, 0.001), 0.05);
+    var dt = tick(now - bandTime);
     bandTime = now;
     bandLevel += ((bandOn ? 1 : 0) - bandLevel) * (1 - Math.exp(-dt * 6));
     bandBeats += dt * bandBpm / 60;

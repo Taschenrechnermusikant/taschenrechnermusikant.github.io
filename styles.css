@@ -770,13 +770,15 @@ button:focus-visible {
 .monkey i { background-color: #121418; }
 .monkey {
   filter: var(--glow);
-  --glow: drop-shadow(0 0 1px #ffe26a) drop-shadow(0 0 1px #ffe26a) drop-shadow(0 0 2px rgba(246, 196, 72, 0.95))
-    drop-shadow(0 0 7px rgba(232, 145, 58, 0.75)) drop-shadow(0 0 18px rgba(194, 79, 181, 0.5));
+  /* Redrawn on every frame: few and small shadows, or phones cannot keep up */
+  --glow: drop-shadow(0 0 1px #ffe26a) drop-shadow(0 0 1px #ffe26a) drop-shadow(0 0 6px rgba(236, 150, 60, 0.9));
 }
 .monkey.is-lit {
-  --glow: drop-shadow(0 0 1px rgba(255, 226, 106, 0.8)) drop-shadow(0 0 2px rgba(246, 196, 72, 0.6))
-    drop-shadow(0 0 6px rgba(232, 145, 58, 0.5)) drop-shadow(0 0 14px rgba(194, 79, 181, 0.25));
+  --glow: drop-shadow(0 0 1px rgba(255, 226, 106, 0.8)) drop-shadow(0 0 6px rgba(232, 145, 58, 0.55));
 }
+
+/* Set by monkeys.js when a device is too slow for the glow */
+.is-lean .monkey.is-rigged { --glow: drop-shadow(0 0 1px #ffe26a) drop-shadow(0 0 1.5px #f6c448); }
 
 /* Monkeys cut into body, arms, legs and tails (monkeys/parts), stacked so each limb can swing */
 .monkey.is-rigged { position: relative; }

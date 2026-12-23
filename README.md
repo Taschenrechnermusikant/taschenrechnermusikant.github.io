@@ -113,7 +113,7 @@ them there and the whole site re-tones.
 Browsers cache those two files. The pages link them with a version number (currently):
 
 ```html
-<link rel="stylesheet" href="styles.css?v=42" />
+<link rel="stylesheet" href="styles.css?v=43" />
 <script src="player.js?v=12" defer></script>
 ```
 
